@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipts Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">🏠 Receipts Manager</h1>
+            <div class="flex items-center gap-4">
+                {% if user %}
+                <span class="text-gray-700">
+                    Welcome, {{ user.first_name }} {% if user.last_name %}{{ user.last_name }}{% endif %}
+                    {% if user.username %}(@{{ user.username }}){% endif %}
+                </span>
+                <a href="/logout" class="text-red-600 hover:text-red-800 text-sm">Logout</a>
+                {% else %}
+                <a href="/login" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Login with Telegram</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        {% if user %}
+        <div class="bg-white rounded-xl shadow-sm p-8 text-center">
+            <div class="w-24 h-24 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                <span class="text-3xl">👤</span>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">
+                {{ user.first_name }} {% if user.last_name %}{{ user.last_name }}{% endif %}
+            </h2>
+            {% if user.username %}
+            <p class="text-gray-500 mb-4">@{{ user.username }}</p>
+            {% endif %}
+            <p class="text-gray-400 text-sm">Telegram ID: {{ user.id }}</p>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">📄 My Receipts</h3>
+                <p class="text-gray-500">Manage your house, office, villa receipts</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">⏰ Reminders</h3>
+                <p class="text-gray-500">Get notified before receipt deadlines</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="bg-white rounded-xl shadow-sm p-8 text-center">
+            <div class="w-24 h-24 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                <span class="text-3xl">🏠</span>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome to Receipts Manager</h2>
+            <p class="text-gray-500 mb-6">Organize receipts for your house, office, villa and get deadline reminders</p>
+            <a href="/login" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">Login with Telegram</a>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

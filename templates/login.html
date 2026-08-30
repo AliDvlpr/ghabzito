@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Receipts Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-login="{{ bot_username }}" data-auth-url="{{ webapp_url }}/auth/telegram" data-request-access="write"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-sm p-8 w-full max-w-md">
+        <div class="text-center mb-8">
+            <div class="w-20 h-20 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                <span class="text-4xl">🏠</span>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800">Receipts Manager</h1>
+            <p class="text-gray-500 mt-2">Sign in with Telegram to continue</p>
+        </div>
+
+        <div class="text-center">
+            <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-login="{{ bot_username }}" data-auth-url="{{ webapp_url }}/auth/telegram" data-request-access="write" data-size="large" data-radius="8"></script>
+        </div>
+
+        <p class="text-center text-gray-400 text-sm mt-6">
+            By continuing, you agree to our Terms of Service and Privacy Policy
+        </p>
+    </div>
+</body>
+</html>
